@@ -1,0 +1,5 @@
+Aturan,Kelas,n,Benar,Confidence
+Q18 <= 2.50,Ada kerentanan,15,12,0.8
+Q18 > 2.50 DAN Q20 <= 3.50 DAN Q3 = Laki-laki,Ada kerentanan,17,13,0.765
+Q18 > 2.50 DAN Q20 <= 3.50 DAN Q3 = Perempuan,Aman penuh,18,11,0.611
+Q18 > 2.50 DAN Q20 > 3.50,Aman penuh,110,78,0.709

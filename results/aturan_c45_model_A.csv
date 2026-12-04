@@ -1,0 +1,14 @@
+Aturan,Kelas,n,Benar,Confidence
+Q2_ord <= 2.50 DAN Q10 = Pernah menjadi korban dan mengalami kerugian DAN Q7_ord <= 3.50 DAN Q3 = Laki-laki,Ketahanan Sedang,10,5,0.5
+Q2_ord <= 2.50 DAN Q10 = Pernah menjadi korban dan mengalami kerugian DAN Q7_ord <= 3.50 DAN Q3 = Perempuan,Ketahanan Sedang,10,8,0.8
+Q2_ord <= 2.50 DAN Q10 = Pernah menjadi korban dan mengalami kerugian DAN Q7_ord > 3.50,Ketahanan Tinggi,14,10,0.714
+"Q2_ord <= 2.50 DAN Q10 = Pernah menjadi sasaran penipuan, tetapi tidak mengalami kerugian DAN Q8_ord <= 3.50 DAN Q4 = Diploma-S3",Ketahanan Sedang,19,11,0.579
+"Q2_ord <= 2.50 DAN Q10 = Pernah menjadi sasaran penipuan, tetapi tidak mengalami kerugian DAN Q8_ord <= 3.50 DAN Q4 = SMP/SMA",Ketahanan Tinggi,13,10,0.769
+"Q2_ord <= 2.50 DAN Q10 = Pernah menjadi sasaran penipuan, tetapi tidak mengalami kerugian DAN Q8_ord > 3.50 DAN Q3 = Laki-laki",Ketahanan Tinggi,14,12,0.857
+"Q2_ord <= 2.50 DAN Q10 = Pernah menjadi sasaran penipuan, tetapi tidak mengalami kerugian DAN Q8_ord > 3.50 DAN Q3 = Perempuan",Ketahanan Tinggi,15,11,0.733
+Q2_ord <= 2.50 DAN Q10 = Tidak pernah DAN Q5 = Karyawan Swasta,Ketahanan Tinggi,18,16,0.889
+Q2_ord <= 2.50 DAN Q10 = Tidak pernah DAN Q5 = Lainnya,Ketahanan Tinggi,6,5,0.833
+Q2_ord <= 2.50 DAN Q10 = Tidak pernah DAN Q5 = Pelajar/Mahasiswa,Ketahanan Tinggi,19,13,0.684
+Q2_ord <= 2.50 DAN Q10 = Tidak pernah DAN Q5 = Wiraswasta/Pedagang,Ketahanan Sedang,2,1,0.5
+Q2_ord <= 2.50 DAN Q10 = Tidak yakin,Ketahanan Tinggi,4,3,0.75
+Q2_ord > 2.50,Ketahanan Sedang,16,14,0.875

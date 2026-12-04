@@ -1,0 +1,33 @@
+|--- Q2_ord <= 2.50
+|   |--- Q10 = Pernah menjadi korban dan mengalami kerugian
+|   |   |--- Q7_ord <= 3.50
+|   |   |   |--- Q3 = Laki-laki
+|   |   |   |   |--- kelas: Ketahanan Sedang (n=10, salah=5)
+|   |   |   |--- Q3 = Perempuan
+|   |   |   |   |--- kelas: Ketahanan Sedang (n=10, salah=2)
+|   |   |--- Q7_ord > 3.50
+|   |   |   |--- kelas: Ketahanan Tinggi (n=14, salah=4)
+|   |--- Q10 = Pernah menjadi sasaran penipuan, tetapi tidak mengalami kerugian
+|   |   |--- Q8_ord <= 3.50
+|   |   |   |--- Q4 = Diploma-S3
+|   |   |   |   |--- kelas: Ketahanan Sedang (n=19, salah=8)
+|   |   |   |--- Q4 = SMP/SMA
+|   |   |   |   |--- kelas: Ketahanan Tinggi (n=13, salah=3)
+|   |   |--- Q8_ord > 3.50
+|   |   |   |--- Q3 = Laki-laki
+|   |   |   |   |--- kelas: Ketahanan Tinggi (n=14, salah=2)
+|   |   |   |--- Q3 = Perempuan
+|   |   |   |   |--- kelas: Ketahanan Tinggi (n=15, salah=4)
+|   |--- Q10 = Tidak pernah
+|   |   |--- Q5 = Karyawan Swasta
+|   |   |   |--- kelas: Ketahanan Tinggi (n=18, salah=2)
+|   |   |--- Q5 = Lainnya
+|   |   |   |--- kelas: Ketahanan Tinggi (n=6, salah=1)
+|   |   |--- Q5 = Pelajar/Mahasiswa
+|   |   |   |--- kelas: Ketahanan Tinggi (n=19, salah=6)
+|   |   |--- Q5 = Wiraswasta/Pedagang
+|   |   |   |--- kelas: Ketahanan Sedang (n=2, salah=1)
+|   |--- Q10 = Tidak yakin
+|   |   |--- kelas: Ketahanan Tinggi (n=4, salah=1)
+|--- Q2_ord > 2.50
+|   |--- kelas: Ketahanan Sedang (n=16, salah=2)

@@ -1,0 +1,22 @@
+|--- Q7_ord <= 1.50
+|   |--- Q19 <= 3.50
+|   |   |--- Q2_ord <= 2.50
+|   |   |   |--- kelas: Sedang (n=5, salah=2)
+|   |   |--- Q2_ord > 2.50
+|   |   |   |--- kelas: Rendah (n=5, salah=0)
+|   |--- Q19 > 3.50
+|   |   |--- kelas: Tinggi (n=10, salah=4)
+|--- Q7_ord > 1.50
+|   |--- Q18 <= 2.50
+|   |   |--- kelas: Rendah (n=9, salah=5)
+|   |--- Q18 > 2.50
+|   |   |--- Q14 <= 3.50
+|   |   |   |--- Q7_ord <= 2.50
+|   |   |   |   |--- kelas: Tinggi (n=5, salah=1)
+|   |   |   |--- Q7_ord > 2.50
+|   |   |   |   |--- kelas: Rendah (n=6, salah=2)
+|   |   |--- Q14 > 3.50
+|   |   |   |--- Q20 <= 3.50
+|   |   |   |   |--- kelas: Tinggi (n=26, salah=15)
+|   |   |   |--- Q20 > 3.50
+|   |   |   |   |--- kelas: Tinggi (n=94, salah=23)

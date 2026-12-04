@@ -1,0 +1,9 @@
+Aturan,Kelas,n,Benar,Confidence
+Q15 <= 4.50 DAN Q12 <= 4.50 DAN Q19 <= 4.50,Ketahanan Sedang,36,36,1.0
+Q15 <= 4.50 DAN Q12 <= 4.50 DAN Q19 > 4.50,Ketahanan Sedang,5,4,0.8
+Q15 <= 4.50 DAN Q12 > 4.50,Ketahanan Sedang,5,3,0.6
+Q15 > 4.50 DAN Q21 <= 4.50 DAN Q16 <= 3.50,Ketahanan Sedang,7,7,1.0
+Q15 > 4.50 DAN Q21 <= 4.50 DAN Q16 > 3.50 DAN Q13 <= 4.50,Ketahanan Sedang,18,10,0.556
+Q15 > 4.50 DAN Q21 <= 4.50 DAN Q16 > 3.50 DAN Q13 > 4.50,Ketahanan Tinggi,11,11,1.0
+Q15 > 4.50 DAN Q21 > 4.50 DAN Q16 <= 3.50,Ketahanan Tinggi,5,3,0.6
+Q15 > 4.50 DAN Q21 > 4.50 DAN Q16 > 3.50,Ketahanan Tinggi,73,73,1.0

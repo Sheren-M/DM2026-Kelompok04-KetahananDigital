@@ -1,0 +1,5 @@
+,Model,Akurasi C4.5,± SD,Balanced acc C4.5,Macro-F1,MCC,Akurasi baseline mayoritas,Akurasi CART,p permutasi (optimistis),p Nadeau-Bengio,Lebih baik dari baseline (balanced acc)?
+A,Model A: profil → segmen,0.638,0.057,0.584,0.569,0.212,0.612,0.626,0.005,0.0013,Ya
+B,Model B: profil+kebiasaan → label skenario (3 kelas),0.574,0.068,0.398,0.361,0.126,0.6,0.555,0.005,0.0469,Ya
+B2,Model B2: profil+kebiasaan → label biner,0.622,0.072,0.582,0.568,0.185,0.6,0.602,0.005,0.0269,Ya
+C,Model C: butir Likert → segmen (penjelas),0.846,0.055,0.844,0.839,0.691,0.612,0.849,0.005,0.0,Ya

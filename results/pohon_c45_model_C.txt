@@ -1,0 +1,22 @@
+|--- Q15 <= 4.50
+|   |--- Q12 <= 4.50
+|   |   |--- Q19 <= 4.50
+|   |   |   |--- kelas: Ketahanan Sedang (n=36, salah=0)
+|   |   |--- Q19 > 4.50
+|   |   |   |--- kelas: Ketahanan Sedang (n=5, salah=1)
+|   |--- Q12 > 4.50
+|   |   |--- kelas: Ketahanan Sedang (n=5, salah=2)
+|--- Q15 > 4.50
+|   |--- Q21 <= 4.50
+|   |   |--- Q16 <= 3.50
+|   |   |   |--- kelas: Ketahanan Sedang (n=7, salah=0)
+|   |   |--- Q16 > 3.50
+|   |   |   |--- Q13 <= 4.50
+|   |   |   |   |--- kelas: Ketahanan Sedang (n=18, salah=8)
+|   |   |   |--- Q13 > 4.50
+|   |   |   |   |--- kelas: Ketahanan Tinggi (n=11, salah=0)
+|   |--- Q21 > 4.50
+|   |   |--- Q16 <= 3.50
+|   |   |   |--- kelas: Ketahanan Tinggi (n=5, salah=2)
+|   |   |--- Q16 > 3.50
+|   |   |   |--- kelas: Ketahanan Tinggi (n=73, salah=0)

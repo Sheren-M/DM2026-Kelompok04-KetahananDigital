@@ -1,0 +1,61 @@
+Variabel,Kategori,Jumlah,Persen (%)
+Usia,18-24 tahun,96,60.0
+Usia,25-34 tahun,37,23.1
+Usia,35-44 tahun,11,6.9
+Usia,45-54 tahun,7,4.4
+Usia,55 tahun ke atas,9,5.6
+Jenis kelamin,Perempuan,88,55.0
+Jenis kelamin,Laki-laki,72,45.0
+Pendidikan,SMP/sederajat,5,3.1
+Pendidikan,SMA/SMK/sederajat,73,45.6
+Pendidikan,Diploma,2,1.2
+Pendidikan,S1,72,45.0
+Pendidikan,S2,5,3.1
+Pendidikan,S3,1,0.6
+Pendidikan,Lainnya,2,1.2
+Pekerjaan,Karyawan Swasta,72,45.0
+Pekerjaan,Pelajar/Mahasiswa,51,31.9
+Pekerjaan,Lainnya,12,7.5
+Pekerjaan,Wiraswasta/Pedagang,11,6.9
+Pekerjaan,Ibu Rumah Tangga,8,5.0
+Pekerjaan,Pekerja Lepas/Freelancer,4,2.5
+Pekerjaan,Belum Bekerja,2,1.2
+Kecamatan,Batam Kota,95,59.4
+Kecamatan,Bengkong,17,10.6
+Kecamatan,Lubuk Baja,10,6.2
+Kecamatan,Sekupang,9,5.6
+Kecamatan,Batu Aji,8,5.0
+Kecamatan,Sagulung,6,3.8
+Kecamatan,Batu Ampar,5,3.1
+Kecamatan,Nongsa,5,3.1
+Kecamatan,Sei Beduk,4,2.5
+Kecamatan,Galang,1,0.6
+Durasi internet/hari,Kurang dari 2 jam,3,1.9
+Durasi internet/hari,2-4 jam > 2 sampai kurang dari 4 jam,17,10.6
+Durasi internet/hari,4-6 jam > 4 sampai kurang dari 6 jam,37,23.1
+Durasi internet/hari,6-8 jam > 6 sampai kurang dari 8 jam,30,18.8
+Durasi internet/hari,8-10 jam > 8 sampai 10 jam,31,19.4
+Durasi internet/hari,Lebih dari 10 jam,42,26.2
+Frekuensi transaksi online,Tidak pernah,5,3.1
+Frekuensi transaksi online,Jarang (1-2 kali sebulan),24,15.0
+Frekuensi transaksi online,Kadang-kadang (3-5 kali sebulan),39,24.4
+Frekuensi transaksi online,Sering (6-10 kali sebulan),35,21.9
+Frekuensi transaksi online,Sangat sering (lebih dari 10 kali sebulan),57,35.6
+Menerima pesan mencurigakan,Pernah,138,86.2
+Menerima pesan mencurigakan,Tidak pernah,13,8.1
+Menerima pesan mencurigakan,Tidak yakin,9,5.6
+Pengalaman penipuan,"Pernah menjadi sasaran penipuan, tetapi tidak mengalami kerugian",70,43.8
+Pengalaman penipuan,Tidak pernah,47,29.4
+Pengalaman penipuan,Pernah menjadi korban dan mengalami kerugian,39,24.4
+Pengalaman penipuan,Tidak yakin,4,2.5
+Modus yang ditemui,Phishing atau tautan mencurigakan,35,21.9
+Modus yang ditemui,Hadiah atau undian palsu,29,18.1
+Modus yang ditemui,Mengaku sebagai pihak bank/instansi,26,16.2
+Modus yang ditemui,Penipuan melalui WhatsApp/akun palsu,21,13.1
+Modus yang ditemui,Penipuan belanja online/marketplace,19,11.9
+Modus yang ditemui,Belum pernah menemui,11,6.9
+Modus yang ditemui,Pinjaman online (pinjol) ilegal (baru),6,3.8
+Modus yang ditemui,Lowongan atau tugas paruh waktu palsu,5,3.1
+Modus yang ditemui,Investasi bodong,4,2.5
+Modus yang ditemui,Lainnya,2,1.2
+Modus yang ditemui,Penipuan kurir atau paket,2,1.2

@@ -1,0 +1,14 @@
+Butir,Pernyataan,r hitung (CITC),r tabel,Valid?,Alpha jika butir dihapus
+Q12,Saya memeriksa identitas pengirim sebelum merespons pesan yang men…,0.571,0.155,Valid,0.801
+Q13,Saya memeriksa alamat situs sebelum memasukkan informasi pribadi.…,0.596,0.155,Valid,0.799
+Q14,Saya tidak sembarangan mengklik tautan dari nomor atau akun yang t…,0.713,0.155,Valid,0.793
+Q15,Saya tidak membagikan kode OTP kepada orang lain.…,0.648,0.155,Valid,0.801
+Q16,Saya melakukan verifikasi melalui saluran resmi ketika menerima in…,0.648,0.155,Valid,0.795
+Q17,Saya pernah mengklik tautan dari pesan tidak dikenal karena penasa…,0.125,0.155,Tidak valid,0.85
+Q18,Saya menggunakan kata sandi yang berbeda untuk akun penting.…,0.476,0.155,Valid,0.807
+Q19,Saya mengaktifkan verifikasi dua langkah pada akun yang mendukung …,0.562,0.155,Valid,0.801
+Q20,"Jika penelepon terdengar meyakinkan, saya tidak keberatan menyebut…",0.299,0.155,Valid,0.823
+Q21,Saya memeriksa keaslian informasi sebelum melakukan transfer uang.…,0.684,0.155,Valid,0.797
+Q22,Saya memahami risiko mengunduh file atau aplikasi dari sumber yang…,0.47,0.155,Valid,0.807
+Q23,"Jika permintaannya terdengar mendesak, saya biasanya langsung ment…",0.403,0.155,Valid,0.813
+Q24,Saya mengetahui cara melaporkan atau memblokir akun yang terindika…,0.39,0.155,Valid,0.814

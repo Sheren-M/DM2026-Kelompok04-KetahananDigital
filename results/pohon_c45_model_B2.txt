@@ -1,0 +1,10 @@
+|--- Q18 <= 2.50
+|   |--- kelas: Ada kerentanan (n=15, salah=3)
+|--- Q18 > 2.50
+|   |--- Q20 <= 3.50
+|   |   |--- Q3 = Laki-laki
+|   |   |   |--- kelas: Ada kerentanan (n=17, salah=4)
+|   |   |--- Q3 = Perempuan
+|   |   |   |--- kelas: Aman penuh (n=18, salah=7)
+|   |--- Q20 > 3.50
+|   |   |--- kelas: Aman penuh (n=110, salah=32)

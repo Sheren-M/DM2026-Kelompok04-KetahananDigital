@@ -1,0 +1,5 @@
+Tugas,Hiperparameter terpilih,Balanced acc (CV),p permutasi,"Signifikan (p<0,05)"
+A,"{'cf': None, 'max_depth': 4, 'min_samples_leaf': 10}",0.63,0.005,Ya
+B,"{'cf': None, 'max_depth': 4, 'min_samples_leaf': 5}",0.463,0.005,Ya
+B2,"{'cf': 0.25, 'max_depth': 3, 'min_samples_leaf': 15}",0.646,0.005,Ya
+C,"{'cf': None, 'max_depth': 4, 'min_samples_leaf': 5}",0.869,0.005,Ya

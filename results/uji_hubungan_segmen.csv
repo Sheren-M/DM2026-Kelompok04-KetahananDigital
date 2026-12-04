@@ -1,0 +1,7 @@
+Variabel,χ²,dof,Sel harapan <5 (%),Metode,p,Cramér's V,p (Holm),"Signifikan (Holm<0,05)"
+Usia,9.02,2,0,Chi-square,0.011,0.237,0.0439,Ya
+Jenis kelamin,0.09,1,0,Chi-square,0.7691,0.023,0.7691,Tidak
+Pendidikan,3.22,2,33,Permutasi Monte-Carlo,0.2606,0.142,0.5211,Tidak
+Pekerjaan,11.79,3,12,Chi-square,0.0082,0.271,0.0408,Ya
+Frekuensi transaksi online,17.06,4,20,Chi-square,0.0019,0.327,0.0113,Ya
+Pengalaman penipuan,7.57,3,25,Permutasi Monte-Carlo,0.0521,0.218,0.1563,Tidak

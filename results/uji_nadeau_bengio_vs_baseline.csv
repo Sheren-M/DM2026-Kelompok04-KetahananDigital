@@ -1,0 +1,5 @@
+Tugas,Selisih balanced acc (C4.5 - majority),t,"p (satu sisi, Nadeau-Bengio)","C4.5 > baseline (p<0,05)","p (Holm, 4 uji)","C4.5 > baseline setelah Holm (p<0,05)"
+A,0.084,3.17,0.0013,Ya,0.0039,Ya
+B,0.065,1.71,0.0469,Ya,0.0538,Tidak
+B2,0.082,1.98,0.0269,Ya,0.0538,Tidak
+C,0.344,12.21,0.0,Ya,0.0,Ya

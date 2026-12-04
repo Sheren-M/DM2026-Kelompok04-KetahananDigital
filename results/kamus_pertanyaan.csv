@@ -1,0 +1,31 @@
+,Teks pertanyaan
+Q1,1. Apakah saat ini Anda berdomisili di Kota Batam?
+Q2,2. Berapa usia Anda?
+Q3,3. Apa jenis kelamin Anda?
+Q4,4. Apa pendidikan terakhir Anda?
+Q5,5. Apa pekerjaan Anda saat ini?
+Q6,6. Di kecamatan mana Anda berdomisili?
+Q7,7. Berapa lama rata-rata Anda menggunakan internet setiap hari?
+Q8,8. Seberapa sering Anda melakukan transaksi online?
+Q9,"9. Apakah Anda pernah menerima pesan, telepon, atau tautan yang mencurigakan?"
+Q10,10. Apakah Anda pernah mengalami atau menjadi korban penipuan online?
+Q11,11. Modus penipuan online apa yang pernah Anda temui? (Pilih yang paling sering anda temukan)
+Q12,12. Saya memeriksa identitas pengirim sebelum merespons pesan yang mencurigakan.
+Q13,13. Saya memeriksa alamat situs sebelum memasukkan informasi pribadi.
+Q14,14. Saya tidak sembarangan mengklik tautan dari nomor atau akun yang tidak dikenal.
+Q15,15. Saya tidak membagikan kode OTP kepada orang lain.
+Q16,16. Saya melakukan verifikasi melalui saluran resmi ketika menerima informasi yang mencurigakan.
+Q17,17. Saya pernah mengklik tautan dari pesan tidak dikenal karena penasaran.  
+Q18,18. Saya menggunakan kata sandi yang berbeda untuk akun penting.
+Q19,19. Saya mengaktifkan verifikasi dua langkah pada akun yang mendukung fitur tersebut.
+Q20,"20. Jika penelepon terdengar meyakinkan, saya tidak keberatan menyebutkan kode OTP.  "
+Q21,21. Saya memeriksa keaslian informasi sebelum melakukan transfer uang.
+Q22,22. Saya memahami risiko mengunduh file atau aplikasi dari sumber yang tidak resmi.
+Q23,"23. Jika permintaannya terdengar mendesak, saya biasanya langsung mentransfer uang. "
+Q24,24. Saya mengetahui cara melaporkan atau memblokir akun yang terindikasi melakukan penipuan.
+Q25,25. Anda menerima pesan WhatsApp yang menyatakan bahwa Anda memenangkan hadiah undian. Pesan tersebut menyertakan tautan untuk mengklaim hadiah dan meminta data pribadi. Apa yang akan Anda lakukan?
+Q26,26. Seseorang menelepon dan mengaku sebagai petugas bank. Ia mengatakan rekening Anda bermasalah dan meminta kode OTP. Apa tindakan Anda?
+Q27,27. Anda menerima pesan dari seseorang yang mengaku sebagai kurir paket. Ia meminta Anda mengunduh file APK untuk melihat informasi pengiriman. Apa yang akan Anda lakukan?
+Q28,28. Anda membeli barang melalui marketplace. Penjual mengirim tautan pembayaran di luar aplikasi dan meminta Anda melakukan transfer segera. Apa keputusan Anda?
+Q29,29. Anda menerima pesan WhatsApp dari teman yang meminta uang karena mengaku sedang mengalami keadaan darurat. Nomor tersebut tidak biasa digunakan teman Anda. Apa yang akan Anda lakukan?
+Q30,"30. Anda dihubungi lewat WhatsApp atau Telegram oleh seseorang yang menawarkan kerja paruh waktu dengan komisi besar. Setelah mengerjakan beberapa tugas kecil, Anda diminta menyetor uang deposit agar komisi bisa dicairkan. Apa yang akan Anda lakukan?"

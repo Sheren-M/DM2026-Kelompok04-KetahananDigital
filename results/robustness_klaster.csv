@@ -1,0 +1,7 @@
+Pembanding,ARI vs K-Means utama
+Ward hierarchical (fitur sama),0.541
+Gaussian Mixture (fitur sama),0.557
+"K-Means, 13 butir (termasuk Q17)",0.926
+"K-Means, butir valid + 6 skor skenario",0.902
+"K-Means, seed berbeda (n_init=50, seed=7)",1.0
+K-Means tanpa 4 responden straight-lining (n=156),0.949

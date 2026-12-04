@@ -1,0 +1,9 @@
+Aturan,Kelas,n,Benar,Confidence
+Q7_ord <= 1.50 DAN Q19 <= 3.50 DAN Q2_ord <= 2.50,Sedang,5,3,0.6
+Q7_ord <= 1.50 DAN Q19 <= 3.50 DAN Q2_ord > 2.50,Rendah,5,5,1.0
+Q7_ord <= 1.50 DAN Q19 > 3.50,Tinggi,10,6,0.6
+Q7_ord > 1.50 DAN Q18 <= 2.50,Rendah,9,4,0.444
+Q7_ord > 1.50 DAN Q18 > 2.50 DAN Q14 <= 3.50 DAN Q7_ord <= 2.50,Tinggi,5,4,0.8
+Q7_ord > 1.50 DAN Q18 > 2.50 DAN Q14 <= 3.50 DAN Q7_ord > 2.50,Rendah,6,4,0.667
+Q7_ord > 1.50 DAN Q18 > 2.50 DAN Q14 > 3.50 DAN Q20 <= 3.50,Tinggi,26,11,0.423
+Q7_ord > 1.50 DAN Q18 > 2.50 DAN Q14 > 3.50 DAN Q20 > 3.50,Tinggi,94,71,0.755
