@@ -1,11 +1,16 @@
-# Segmentasi Ketahanan Digital terhadap Ancaman Penipuan Online pada Responden Dewasa di Kota Batam Menggunakan Algoritma K-Means dan C4.5
+# Digital Resilience Segmentation Against Online Fraud Threats Among Adult Respondents in Batam City Using K-Means and C4.5 Algorithms
+
+*Judul (Indonesia): Segmentasi Ketahanan Digital terhadap Ancaman Penipuan Online pada Responden Dewasa di Kota Batam Menggunakan Algoritma K-Means dan C4.5*
 
 **Mata kuliah:** Data Mining 2026 · **Kelompok:** 04  
-**Anggota:** Sheren Maybeline (NIM 2024133001) · Novia (NIM 2024133015)  
-**Jurnal tujuan:** Journal of Digital Ecosystem for Natural Sustainability (JoDENS), https://journal.uvers.ac.id/index.php/jodens · **Dosen pengampu:** Masparudin, S.Kom., M.Kom. · **Program studi:** Teknik Perangkat Lunak, Fakultas Komputer, Universitas Universal (UVERS), Batam · **Kontak:** sherenmw24@gmail.com
+**Anggota:** Novia (NIM 2024133015, *corresponding author*) · Sheren Maybeline (NIM 2024133001)  
+**Dosen pengampu:** Masparudin, S.Kom., M.Kom.  
+**Program studi:** Teknik Perangkat Lunak, Fakultas Komputer, Universitas Universal (UVERS), Batam  
+**Jurnal tujuan:** Journal of Digital Ecosystem for Natural Sustainability (JoDENS), https://journal.uvers.ac.id/index.php/jodens  
+**Kontak:** nvia1538@gmail.com
 
 ## Abstrak
-Online fraud in Indonesia depends not only on technical weaknesses but also on how users decide when facing deception. This study segmented digital resilience against online fraud among adult respondents in Batam City and examined whether the segments can be explained and predicted using decision trees. An online questionnaire produced 160 valid responses, consisting of 12 valid protective behavior items and six fraud scenarios. K-Means was evaluated for two to seven clusters using silhouette, Davies-Bouldin, Calinski-Harabasz, and bootstrap stability, resulting in two segments: Moderate Resilience (62 respondents) and High Resilience (98 respondents). The silhouette coefficient was 0.274, indicating a weak cluster structure. Age, occupation, and online transaction frequency were associated with the segments after Holm correction. A C4.5 algorithm implemented from scratch was evaluated with nested cross-validation. Respondent profiles predicted the segments only slightly better than the majority baseline (balanced accuracy 0.584 versus 0.500), whereas the questionnaire items explained the segments with a balanced accuracy of 0.844, although this explanation is partly circular. Protecting one-time passwords was the most influential item. The findings can guide fraud prevention education, with limits from a small convenience sample.
+Besides the factors affecting online transactions, a person’s decision-making process can also influence his/ her susceptibility to online frauds. This study tries to identify and describe different levels of digital resilience to online fraud for adults in Batam City and then uses a decision tree method to predict the identified levels of digital resilience. An online questionnaire was created to collect data from 160 valid online respondents. Information about 12 valid online defensive behaviours and 6 online fraud scenarios were also obtained. Two online user groups were identified through K-Means clustering; Moderate Resilience (62 respondents) and High Resilience (98 respondents). The average silhouette coefficient for the 2 groups was 0.274 showing a weak clustering structure. Following Holm correction for family wise error rate, age, occupation and level of online transaction activity were found to significantly differ between the 2 online user groups. A C4.5 decision tree was manually constructed to predict which group an online respondent belonged to. Despite only a marginal improvement in prediction performance compared to the majority baseline (balanced accuracy = 58.4% vs 50%), the 12 online defensive behaviours provided a superior description of the 2 online user groups (balanced accuracy = 84.4%). The most important online defence behaviour was protecting one-time passwords (OTPs). There are various educational implications for this study relating to online fraud prevention. Unfortunately, the research was limited by the relatively small number of online respondents who were conveniently available.
 
 ## Repositori
 https://github.com/Sheren-M/DM2026-Kelompok04-KetahananDigital
@@ -23,12 +28,12 @@ Validitas (CITC) & reliabilitas (Cronbach α) → K-Means (k dipilih dengan Silh
 | | Hasil |
 |---|---|
 | Data valid / α (12 butir) | 160 / 0,850 |
-| K-Means | k = 2: Ketahanan Sedang (62) & Tinggi (98); silhouette 0,274 (struktur lemah–wajar), stabilitas ARI 0,92 |
+| K-Means | k = 2: Ketahanan Sedang (62) & Tinggi (98); silhouette 0,274 (struktur lemah), stabilitas ARI 0,92 |
 | C4.5 penjelas segmen (Model C) | balanced acc 0,844 |
 | C4.5 profil → segmen (A) | balanced acc 0,584 (baseline 0,500) |
 | C4.5 → label skenario (B / B2) | 0,398 (baseline 0,333) / 0,582 (baseline 0,500) |
 
-Detail: `results/` (tabel), `figures/` (gambar).
+Detail: `results/` (tabel), `figures/` (gambar: `fig01`–`fig09` dari notebook; `ms_fig*_en` dipakai di naskah).
 
 ## Cara menjalankan
 ```bash
@@ -39,4 +44,4 @@ Di Google Colab: `!git clone <url-repo>`, `%cd <repo>/code`, lalu *Run all* (±5
 `build_notebook.py` & `cells_part*.py` hanya alat penyusun notebook, bukan bagian analisis.
 
 ## Struktur
-`manuscript/` naskah JoDENS (.docx = berkas submit; .pdf = hasil ekspor) · `code/` notebook + requirements · `dataset/` · `figures/` · `results/` · `submission/` bukti submit
+`manuscript/` naskah JoDENS berbahasa Inggris (.docx = berkas submit; .pdf = hasil ekspor) · `code/` notebook + requirements · `dataset/` · `figures/` · `results/` · `submission/` bukti submit
