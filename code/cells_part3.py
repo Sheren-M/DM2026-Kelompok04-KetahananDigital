@@ -122,7 +122,7 @@ fig, ax = plt.subplots(1, 4, figsize=(17, 3.8), sharey=True)
 for a_, k_ in zip(ax, TASKS):
     h = hasil[hasil.Tugas == k_].set_index("Model")["Balanced_Acc"]; sd = hasil[hasil.Tugas == k_].set_index("Model")["Balanced_Acc_sd"]
     colors = [C_HIGH if m == "C4.5 (tuned)" else (C_GREY if "acuan" not in m else "#9CA3AF") for m in h.index]
-    a_.barh(range(len(h)), h.values, xerr=sd.values, color=colors, ecolor="k", error_kw=dict(lw=.8)); a_.set_yticks(range(len(h))); a_.set_yticklabels(h.index, fontsize=8)
+    a_.barh(range(len(h)), h.values, xerr=sd.values, color=colors, ecolor="k", error_kw=dict(lw=.8)); a_.set_yticks(range(len(h))); a_.set_yticklabels([tr(i) for i in h.index], fontsize=8)
     a_.axvline(h["Majority class"], color=C_LOW, ls="--", lw=1); a_.invert_yaxis(); a_.set_title(f"Model {k_}", fontsize=10); a_.set_xlabel("Balanced accuracy"); a_.set_xlim(.3, 1.0)
     for i, v in enumerate(h.values): a_.text(min(v + sd.values[i] + .015, .96), i, f"{v:.2f}", va="center", fontsize=8)
 plt.tight_layout(); savefig("fig07_perbandingan_model.png")
@@ -130,19 +130,19 @@ plt.tight_layout(); savefig("fig07_perbandingan_model.png")
 fig, ax = plt.subplots(1, 4, figsize=(17, 3.8))
 for a_, k_ in zip(ax, TASKS):
     y = TASKS[k_]["y"].reset_index(drop=True); cls = sorted(y.unique()); p = PRED_C45[k_]
-    ConfusionMatrixDisplay(confusion_matrix(y.loc[p.index], p, labels=cls), display_labels=[c[:12] for c in cls]).plot(ax=a_, cmap="Blues", colorbar=False, values_format="d")
-    a_.set_title(f"Model {k_}: akurasi {accuracy_score(y.loc[p.index], p):.2f}", fontsize=10); a_.tick_params(axis="x", rotation=20)
+    ConfusionMatrixDisplay(confusion_matrix(y.loc[p.index], p, labels=cls), display_labels=[{"Ketahanan Sedang": "Moderate", "Ketahanan Tinggi": "High"}.get(c, tr(c))[:12] for c in cls]).plot(ax=a_, cmap="Blues", colorbar=False, values_format="d")
+    a_.set_title(f"Model {k_}: accuracy {accuracy_score(y.loc[p.index], p):.2f}", fontsize=10); a_.tick_params(axis="x", rotation=20)
 plt.tight_layout(); savefig("fig08_confusion_matrix_c45.png")
 
 # %% [markdown]
 # ### 9.4 Pohon keputusan, aturan IF-THEN, dan pentingnya atribut (model akhir C4.5)
 
 # %%
-FRIENDLY = {"A": "Model A (profil → segmen)", "B": "Model B (→ label skenario)", "B2": "Model B2 (→ label biner)", "C": "Model C (penjelas segmen)"}
+FRIENDLY = {"A": "Model A (profile → segment)", "B": "Model B (→ scenario label)", "B2": "Model B2 (→ binary label)", "C": "Model C (segment descriptor)"}
 for k_ in TASKS:
     m = FINAL[k_]; nL = m.n_leaves()
     fig, ax = plt.subplots(figsize=(max(7, 2.0 * nL), 2.2 + 1.5 * max(m.depth(), 1)))
-    m.plot(ax); ax.set_title(f"Pohon keputusan C4.5 — {FRIENDLY[k_]}  |  params: {m.get_params()}", fontsize=9)
+    m.plot(ax, tr=tr); ax.set_title(f"C4.5 decision tree — {FRIENDLY[k_]}  |  params: {m.get_params()}", fontsize=9)
     savefig(f"fig09_pohon_c45_model_{k_}.png")
     r = m.rules(); r.to_csv(RES / f"aturan_c45_model_{k_}.csv", index=False); (RES / f"pohon_c45_model_{k_}.txt").write_text(m.export_text())
     imp = m.feature_importance(); imp[imp > 0].round(3).to_csv(RES / f"importance_c45_model_{k_}.csv", header=["Importance"])

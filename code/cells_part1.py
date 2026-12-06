@@ -6,8 +6,21 @@
 # uji validitas/reliabilitas → **K-Means** (pemilihan *k* multi-kriteria + uji stabilitas) → profil segmen & uji hubungan →
 # **C4.5 asli (gain ratio + pruning)** dengan *nested cross-validation*, baseline, dan uji permutasi → ringkasan.
 #
-# **Cara menjalankan:** jalankan dari folder `code/` (path relatif ke `../dataset/`). Di Google Colab: `git clone` repositori,
-# `%cd` ke folder `code/`, lalu *Run all*. Seluruh keluaran (tabel di `results/`, gambar di `figures/`, data olahan di `dataset/processed/`) dibuat otomatis.
+# **Cara menjalankan:** jalankan dari folder `code/` (path relatif ke `../dataset/`). Di Google Colab: buka notebook ini lewat tab GitHub, lalu *Run all*
+# (sel persiapan akan mengkloning repositori). Seluruh keluaran (tabel di `results/`, gambar di `figures/`, data olahan di `dataset/processed/`) dibuat otomatis.
+
+# %% [markdown]
+# ## Persiapan lingkungan (Google Colab)
+# Sel ini hanya aktif di Google Colab: repositori dikloning agar folder `dataset/` tersedia. Di komputer lokal sel ini dilewati.
+
+# %%
+import os, subprocess, sys
+REPO_URL = "https://github.com/Sheren-M/DM2026-Kelompok04-KetahananDigital.git"
+if "google.colab" in sys.modules and not os.path.exists("../dataset/raw"):
+    if not os.path.exists("DM2026-Kelompok04-KetahananDigital"):
+        subprocess.run(["git", "clone", "-q", REPO_URL], check=True)
+    os.chdir("DM2026-Kelompok04-KetahananDigital/code")
+print("Mode Google Colab" if "google.colab" in sys.modules else "Mode lokal (path relatif ke ../dataset/)")
 
 # %% [markdown]
 # ## 0. Konfigurasi & reprodusibilitas
@@ -54,6 +67,19 @@ if not RAW_FILE.exists() and "google.colab" in sys.modules:
 # Gaya grafik (palet Okabe-Ito: aman bagi buta warna)
 C_LOW, C_HIGH, C_GREY = "#E69F00", "#0072B2", "#6B7280"
 SEG_COL = {"Ketahanan Sedang": C_LOW, "Ketahanan Tinggi": C_HIGH}
+# Terjemahan label HANYA untuk teks pada gambar (data dan tabel tetap berbahasa Indonesia)
+TR = {"Ketahanan Sedang": "Moderate Resilience", "Ketahanan Tinggi": "High Resilience",
+      "Rendah": "Low", "Sedang": "Medium", "Tinggi": "High", "Aman penuh": "Fully secure", "Ada kerentanan": "Vulnerable",
+      "18-24 tahun": "18-24 yrs", "25-34 tahun": "25-34 yrs", "35-44 tahun": "35-44 yrs", "45-54 tahun": "45-54 yrs", "55 tahun ke atas": "55+ yrs",
+      "Perempuan": "Female", "Laki-laki": "Male", "SMP/sederajat": "Junior high", "SMA/SMK/sederajat": "Senior high/vocational", "Diploma": "Diploma",
+      "S1": "Bachelor's", "S2": "Master's", "S3": "Doctorate", "Lainnya": "Other", "Karyawan Swasta": "Private sector employee",
+      "Pelajar/Mahasiswa": "Student", "Wiraswasta/Pedagang": "Self-employed/trader", "Ibu Rumah Tangga": "Homemaker",
+      "Pekerja Lepas/Freelancer": "Freelancer", "Belum Bekerja": "Not yet working", "Tidak pernah": "Never",
+      "Jarang (1-2 kali sebulan)": "Rarely (1-2/month)", "Kadang-kadang (3-5 kali sebulan)": "Sometimes (3-5/month)",
+      "Sering (6-10 kali sebulan)": "Often (6-10/month)", "Sangat sering (lebih dari 10 kali sebulan)": "Very often (>10/month)",
+      "Acak (proporsi kelas)": "Random (class proportions)", "Random Forest (acuan)": "Random Forest (reference)",
+      "Regresi Logistik (acuan)": "Logistic Regression (reference)"}
+def tr(s): return TR.get(s, s)
 plt.rcParams.update({"figure.dpi": 110, "savefig.dpi": 300, "savefig.bbox": "tight", "font.size": 10,
                      "axes.spines.top": False, "axes.spines.right": False, "axes.titleweight": "bold"})
 def savefig(name):
@@ -167,10 +193,10 @@ S["Label_Biner"] = np.where(S["Total_Skenario"] == 12, "Aman penuh", "Ada kerent
 fig, ax = plt.subplots(1, 2, figsize=(9, 3.2))
 vc = S["Total_Skenario"].value_counts().sort_index()
 ax[0].bar(vc.index, vc.values, color=[C_HIGH if i == 12 else (C_GREY if i == 11 else C_LOW) for i in vc.index])
-ax[0].set_xlabel("Total skor skenario (0–12)"); ax[0].set_ylabel("Jumlah responden"); ax[0].set_title("Distribusi skor skenario")
+ax[0].set_xlabel("Total scenario score (0–12)"); ax[0].set_ylabel("Number of respondents"); ax[0].set_title("Distribution of scenario scores")
 for x, y in vc.items(): ax[0].text(x, y + 1, y, ha="center", fontsize=8)
 vl = S["Label"].value_counts().reindex(["Rendah", "Sedang", "Tinggi"])
-ax[1].bar(vl.index, vl.values, color=[C_LOW, C_GREY, C_HIGH]); ax[1].set_title("Label ketahanan (target Model B)")
+ax[1].bar([tr(i) for i in vl.index], vl.values, color=[C_LOW, C_GREY, C_HIGH]); ax[1].set_title("Resilience label (Model B target)")
 for i, v in enumerate(vl.values): ax[1].text(i, v + 1, f"{v} ({v/len(S)*100:.1f}%)", ha="center", fontsize=8)
 plt.tight_layout(); savefig("fig01_distribusi_skenario.png")
 print(S["Label_Biner"].value_counts().to_string())
@@ -219,11 +245,11 @@ print(profil.to_string(index=False))
 
 # %%
 fig, axes = plt.subplots(2, 3, figsize=(13, 7))
-for ax, (q, nm, urut) in zip(axes.ravel(), [("Q2", "Usia", ORD["Q2"]), ("Q3", "Jenis kelamin", None), ("Q4", "Pendidikan", None),
-                                          ("Q5", "Pekerjaan", None), ("Q6", "Kecamatan", None), ("Q8", "Frekuensi transaksi online", ORD["Q8"])]):
+for ax, (q, nm, urut) in zip(axes.ravel(), [("Q2", "Age", ORD["Q2"]), ("Q3", "Gender", None), ("Q4", "Education", None),
+                                          ("Q5", "Occupation", None), ("Q6", "District", None), ("Q8", "Online transaction frequency", ORD["Q8"])]):
     t = df[q].value_counts(); t = t.reindex(urut) if urut else t
-    t = t.iloc[::-1]; ax.barh([s[:28] for s in t.index], t.values / len(df) * 100, color=C_HIGH)
-    ax.set_title(nm); ax.set_xlabel("% responden")
+    t = t.iloc[::-1]; ax.barh([tr(s)[:28] for s in t.index], t.values / len(df) * 100, color=C_HIGH)
+    ax.set_title(nm); ax.set_xlabel("% of respondents")
     for i, v in enumerate(t.values): ax.text(v / len(df) * 100 + .5, i, f"{v}", va="center", fontsize=8)
 plt.tight_layout(); savefig("fig02_profil_responden.png")
 
@@ -234,8 +260,8 @@ plt.tight_layout(); savefig("fig02_profil_responden.png")
 fig, ax = plt.subplots(1, 2, figsize=(12, 4.6), gridspec_kw={"width_ratios": [1, 1.25]})
 tot13 = L.sum(axis=1)
 ax[0].hist(tot13, bins=15, color=C_HIGH, edgecolor="white"); ax[0].axvline(tot13.mean(), color="k", ls="--", lw=1)
-ax[0].set_title("Distribusi total skor Likert (13 butir)"); ax[0].set_xlabel("Total skor"); ax[0].set_ylabel("Jumlah responden")
-ax[0].text(tot13.mean() + .5, ax[0].get_ylim()[1] * .92, f"rerata {tot13.mean():.1f}", fontsize=8)
+ax[0].set_title("Distribution of total Likert score (13 items)"); ax[0].set_xlabel("Total score"); ax[0].set_ylabel("Number of respondents")
+ax[0].text(tot13.mean() + .5, ax[0].get_ylim()[1] * .92, f"mean {tot13.mean():.1f}", fontsize=8)
 sns.heatmap(L.corr(method="spearman"), ax=ax[1], cmap="RdBu_r", center=0, vmin=-.4, vmax=1, annot=True, fmt=".2f", annot_kws={"size": 7},
-            cbar_kws={"label": "Spearman ρ"}); ax[1].set_title("Korelasi antarbutir (setelah pembalikan skor)")
+            cbar_kws={"label": "Spearman ρ"}); ax[1].set_title("Inter-item correlation (after reverse scoring)")
 plt.tight_layout(); savefig("fig03_korelasi_butir.png")

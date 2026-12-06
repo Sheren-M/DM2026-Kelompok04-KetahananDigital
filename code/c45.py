@@ -289,9 +289,10 @@ class C45Classifier(BaseEstimator, ClassifierMixin):
         s = pd.Series(imp)
         return (s / s.sum()).sort_values(ascending=False) if s.sum() > 0 else s
 
-    def plot(self, ax, fontsize=8):
+    def plot(self, ax, fontsize=8, tr=None):
         """Gambar pohon dengan matplotlib (tanpa graphviz)."""
         import matplotlib.pyplot as plt  # noqa
+        tr = tr or (lambda s: s)  # fungsi terjemahan label (opsional)
         palette = ["#4C78A8", "#F58518", "#54A24B", "#B279A2", "#E45756"]
         # tata letak: x = posisi daun berurutan, y = -depth
         pos, counter = {}, [0]
@@ -310,13 +311,13 @@ class C45Classifier(BaseEstimator, ClassifierMixin):
             x, y = pos[id(node)]
             if node.is_leaf:
                 cls = int(node.counts.argmax())
-                ax.text(x, y, f"{self.classes_[cls]}\nn={node.n}, salah={node.errors}", ha="center", va="center",
+                ax.text(x, y, f"{tr(self.classes_[cls])}\nn={node.n}, errors={node.errors}", ha="center", va="center",
                         fontsize=fontsize, bbox=dict(boxstyle="round", fc=palette[cls % 5], ec="k", alpha=.55))
                 return
             txt = (f"{node.feature}\n<= {node.threshold:.2f}?" if node.kind == "num" else f"{node.feature}")
             ax.text(x, y, txt, ha="center", va="center", fontsize=fontsize,
                     bbox=dict(boxstyle="round", fc="white", ec="k"))
-            labels = (["ya", "tidak"] if node.kind == "num" else [str(v) for v in node.children])
+            labels = (["yes", "no"] if node.kind == "num" else [tr(str(v)) for v in node.children])
             for lab, ch in zip(labels, node.children.values()):
                 cx, cy = pos[id(ch)]
                 ax.plot([x, cx], [y - .12, cy + .12], "k-", lw=.8, zorder=0)
